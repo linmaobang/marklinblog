@@ -1,0 +1,66 @@
+﻿
+> blog@0.0.1 dev
+> astro dev
+
+[33m[1m01:44:07[22m [WARN] [config][39m This project contains server-rendered routes, but no adapter is installed. This is fine for development, but an adapter will be required to build your site for production.
+[2m01:44:07[22m [34m[types][39m Generated [2m1ms[22m
+[2m01:44:07[22m [34m[content][39m Syncing content
+[2m01:44:07[22m [34m[content][39m Synced content
+
+[42m[1m astro [22m[49m [32mv5.17.1[39m [2mready in[22m 887 [2mms[22m
+
+[2m鈹?[22m Local    [36mhttp://127.0.0.1:4321/[39m
+
+[2m01:44:07[22m [32mwatching for file changes...[39m
+[2m01:44:08[22m [34m[vite][39m [32m鉁?optimized dependencies changed. reloading[39m
+[2m01:49:24[22m [34m[200][39m / [2m25ms[22m
+[2m01:49:45[22m [34m[200][39m /keystatic [2m5ms[22m
+node.exe : [31m[1m01:49:45[22m [ERROR][39m [31m[NoMatchingRenderer][39m Unable to render `Keystatic`.
+所在位置 行:1 字符: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\1\AppData\Roaming\npm/ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31m[1m01:49:...er `Keystatic`.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+No valid renderer was found for the `.js` file extension.
+  [1mHint:[22m
+[33m    Did you mean to enable the `@astrojs/react`, `@astrojs/preact`, `@astrojs/solid-js`, `@astrojs/vue` or `@astro
+js/svelte` integration?
+    
+    See [4mhttps://docs.astro.build/en/guides/framework-components/[24m for more information on how to install and co
+nfigure integrations.[39m
+  [1mError reference:[22m
+    [36m[4mhttps://docs.astro.build/en/reference/errors/no-matching-renderer/[24m[39m
+  [1mStack trace:[22m
+[2m    at D:\vibecoding\blog\node_modules\astro\dist\runtime\server\render\component.js:149:15
+    [...] See full stack trace in the browser, or rerun with --verbose.[22m
+[2m01:50:59[22m [34m[200][39m / [2m6ms[22m
+[2m01:51:18[22m [34m[200][39m / [2m5ms[22m
+[2m01:54:20[22m Configuration file updated. Restarting...
+[2m01:54:20[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+[2m01:54:22[22m [34m[content][39m Syncing content
+[2m01:54:22[22m [34m[content][39m Synced content
+[2m01:54:22[22m [34m[types][39m Generated [2m1.35s[22m
+[2m01:54:22[22m [34m[vite][39m Port 4321 is in use, trying another one...
+[2m01:54:31[22m [34m[200][39m /about [2m23ms[22m
+[2m01:54:31[22m [34m[200][39m /about [2m5ms[22m
+[2m01:54:31[22m [34m[200][39m /about [2m7ms[22m
+[2m01:54:32[22m [34m[200][39m /_image [2m127ms[22m
+[2m01:54:37[22m [34m[200][39m / [2m5ms[22m
+[2m01:54:38[22m [34m[200][39m /blog [2m24ms[22m
+[2m01:54:40[22m [34m[200][39m /blog [2m8ms[22m
+[2m01:54:40[22m [34m[200][39m /blog [2m6ms[22m
+[2m01:54:42[22m [34m[200][39m / [2m3ms[22m
+[2m01:55:02[22m Configuration file updated. Restarting...
+[2m01:55:03[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+[2m01:55:04[22m [34m[content][39m Syncing content
+[2m01:55:04[22m [34m[content][39m Synced content
+[2m01:55:04[22m [34m[types][39m Generated [2m1.80s[22m
+[2m01:55:04[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+[2m01:58:02[22m [34m[200][39m /keystatic [2m8ms[22m
+[2m02:13:47[22m Configuration file updated. Restarting...
+[2m02:13:50[22m [34m[content][39m Syncing content
+[2m02:13:50[22m [34m[content][39m Synced content
+[2m02:13:50[22m [34m[types][39m Generated [2m2.71s[22m
+[2m02:13:50[22m [34m[vite][39m Re-optimizing dependencies because lockfile has changed

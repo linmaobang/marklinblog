@@ -1,0 +1,265 @@
+---
+import type { Theme } from '../theme.config';
+import { themes, defaultTheme } from '../theme.config';
+---
+
+<div class="theme-switcher">
+  <label for="theme-select" class="sr-only">选择主题</label>
+  <select 
+    id="theme-select" 
+    class="theme-select"
+  >
+    {Object.entries(themes).map(([key, config]) => (
+      <option value={key}>{config.name}</option>
+    ))}
+  </select>
+  <div class="theme-description">
+    当前主题: <strong id="current-theme-name">{themes.default.name}</strong>
+  </div>
+  <p class="theme-hint" id="theme-hint">切换主题会改变页面的颜色和字体，展示不同主题的视觉风格。</p>
+</div>
+
+<script>
+  (function() {
+    // 从 localStorage 读取主题，如果没有则使用默认
+    const storedTheme = localStorage.getItem('theme') || 'default';
+    const select = document.getElementById('theme-select');
+    const themeName = document.getElementById('current-theme-name');
+    const hint = document.getElementById('theme-hint');
+    
+    // 设置下拉框选中项
+    if (select) {
+      select.value = storedTheme;
+      // 更新显示的主题名称
+      const themeConfig = {
+        default: { name: 'Default Astro Blog' },
+        saral: { name: 'Saral Theme' }
+      };
+      themeName.textContent = themeConfig[storedTheme]?.name || themeConfig.default.name;
+    }
+    
+    // 应用主题类到 html 元素
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      // 移除所有主题类
+      html.classList.remove('theme-default', 'theme-saral');
+      // 添加当前主题类
+      html.classList.add(`theme-${theme}`);
+      
+      // 更新 CSS 变量
+      if (theme === 'saral') {
+        html.style.setProperty('--theme-bg', '#2b2b2b');
+        html.style.setProperty('--theme-text', '#fafafa');
+        html.style.setProperty('--theme-primary', '#9bd4e4');
+        html.style.setProperty('--theme-border', '#555');
+        hint.textContent = '已切换到 Saral Theme（深色极简主题）。刷新页面可查看完整布局变化。';
+      } else {
+        html.style.setProperty('--theme-bg', '#ffffff');
+        html.style.setProperty('--theme-text', '#0c0c0c');
+        html.style.setProperty('--theme-primary', '#0784b5');
+        html.style.setProperty('--theme-border', '#e2e8f0');
+        hint.textContent = '已切换到 Default Astro Blog（默认主题）。';
+      }
+      
+      // 显示通知
+      showThemeNotification(theme);
+    }
+    
+    // 显示主题切换通知
+    function showThemeNotification(theme) {
+      // 移除之前的通知
+      const existing = document.getElementById('theme-notification');
+      if (existing) existing.remove();
+      
+      const themeConfig = {
+        default: { name: 'Default Astro Blog', color: '#0784b5' },
+        saral: { name: 'Saral Theme', color: '#9bd4e4' }
+      };
+      const config = themeConfig[theme] || themeConfig.default;
+      
+      const notification = document.createElement('div');
+      notification.id = 'theme-notification';
+      notification.innerHTML = `
+        <div style="
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: ${config.color};
+          color: white;
+          padding: 12px 16px;
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+          z-index: 9999;
+          font-family: sans-serif;
+          font-size: 14px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        ">
+          <span>✅ 已切换到 ${config.name}</span>
+          <button onclick="this.parentElement.remove()" style="
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            margin-left: 8px;
+          ">×</button>
+        </div>
+      `;
+      document.body.appendChild(notification);
+      
+      // 3秒后自动移除
+      setTimeout(() => {
+        if (notification.parentElement) notification.remove();
+      }, 3000);
+    }
+    
+    // 初始应用
+    applyTheme(storedTheme);
+    
+    // 监听变更
+    select?.addEventListener('change', (e) => {
+      const theme = e.target.value;
+      localStorage.setItem('theme', theme);
+      // 更新显示的名称
+      const themeConfig = {
+        default: { name: 'Default Astro Blog' },
+        saral: { name: 'Saral Theme' }
+      };
+      themeName.textContent = themeConfig[theme]?.name || themeConfig.default.name;
+      // 应用新主题
+      applyTheme(theme);
+    });
+  })();
+</script>
+
+<style>
+  .theme-switcher {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    background: #f7fafc;
+    transition: all 0.3s ease;
+  }
+  
+  .theme-select {
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid #cbd5e0;
+    background: white;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+  }
+  
+  .theme-hint {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 0.5rem;
+  }
+  
+  /* 全局主题变量 */
+  :root {
+    --theme-bg: #ffffff;
+    --theme-text: #0c0c0c;
+    --theme-primary: #0784b5;
+    --theme-border: #e2e8f0;
+    --transition-speed: 0.3s;
+  }
+  
+  /* Saral 主题变量 */
+  .theme-saral {
+    --theme-bg: #2b2b2b;
+    --theme-text: #fafafa;
+    --theme-primary: #9bd4e4;
+    --theme-border: #555;
+  }
+  
+  /* 平滑过渡效果 */
+  body, main, header, footer, .theme-switcher, .theme-select,
+  h1, h2, h3, h4, h5, h6, a, code, pre, blockquote, hr, button, input, textarea, select {
+    transition: background-color var(--transition-speed) ease,
+                color var(--transition-speed) ease,
+                border-color var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease;
+  }
+  
+  /* Saral 主题样式 */
+  .theme-saral body {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    font-family: 'Inter Variable', sans-serif;
+  }
+  
+  .theme-saral main {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    margin: 1rem auto;
+    max-width: 1200px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  .theme-saral h1,
+  .theme-saral h2,
+  .theme-saral h3,
+  .theme-saral h4,
+  .theme-saral h5,
+  .theme-saral h6 {
+    color: var(--theme-primary);
+    font-weight: 600;
+  }
+  
+  .theme-saral a {
+    color: var(--theme-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  
+  .theme-saral a:hover {
+    opacity: 0.8;
+  }
+  
+  .theme-saral code {
+    background-color: #3a3a3a;
+    color: var(--theme-text);
+    padding: 0.2em 0.4em;
+    border-radius: 0.25rem;
+    font-family: 'JetBrains Mono Variable', monospace;
+  }
+  
+  .theme-saral .theme-switcher {
+    background-color: #3a3a3a;
+    border-color: var(--theme-border);
+    color: var(--theme-text);
+  }
+  
+  .theme-saral .theme-select {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+  }
+  
+  .theme-saral .theme-select option {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+  }
+  
+  .theme-saral .theme-hint {
+    color: #aaa;
+  }
+  
+  /* 主题切换动画 */
+  @keyframes themeFadeIn {
+    from { opacity: 0.95; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .theme-saral main {
+    animation: themeFadeIn 0.5s ease;
+  }
+</style>
